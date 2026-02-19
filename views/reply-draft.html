@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reply Draft</title>
+  <link rel="stylesheet" href="/views/shared/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="loading">Loading...</div>
+    <div id="content" style="display:none;">
+      <div class="header">
+        <h1>Reply Draft</h1>
+        <span class="subtitle" id="draft-meta"></span>
+      </div>
+
+      <div class="section">
+        <div class="section-title" id="tone-section">Tone</div>
+        <div class="tone-display" id="tone-display"></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title" id="draft-lang-label">Draft</div>
+        <textarea class="textarea" id="draft-textarea" rows="6"></textarea>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Back-translation (Japanese)</div>
+        <div class="back-translation" id="back-translation"></div>
+      </div>
+
+      <div class="btn-group">
+        <button class="btn btn-primary" id="btn-send-reply">Reply to ticket</button>
+        <button class="btn" id="btn-send-sms">Also send SMS</button>
+        <button class="btn btn-danger" id="btn-discard">Discard</button>
+      </div>
+    </div>
+    <div id="error" style="display:none;"></div>
+  </div>
+  <script type="module" src="/views/reply-draft.ts"></script>
+</body>
+</html>

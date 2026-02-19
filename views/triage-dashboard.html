@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Triage Dashboard</title>
+  <link rel="stylesheet" href="/views/shared/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="loading">Loading...</div>
+    <div id="content" style="display:none;">
+      <!-- Triage list view -->
+      <div id="list-view">
+        <div class="header">
+          <h1>Triage Dashboard</h1>
+          <span class="subtitle" id="triage-stats"></span>
+        </div>
+
+        <div id="triage-red" class="triage-section"></div>
+        <div id="triage-yellow" class="triage-section"></div>
+        <div id="triage-green" class="triage-section"></div>
+      </div>
+
+      <!-- Ticket detail view (shown when View Details is clicked) -->
+      <div id="detail-view" style="display:none;">
+        <div class="header">
+          <button class="btn btn-sm" id="btn-back">&larr; Back to list</button>
+          <h1 id="detail-ticket-title" style="flex:1;margin-left:12px;"></h1>
+          <span id="detail-priority-badge" class="badge"></span>
+        </div>
+
+        <div class="two-col section">
+          <div class="card">
+            <div class="card-header" id="detail-original-lang-label">Original</div>
+            <div id="detail-original-text" style="white-space:pre-wrap;font-size:14px;line-height:1.6;"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">Japanese Translation</div>
+            <div id="detail-translated-text" style="white-space:pre-wrap;font-size:14px;line-height:1.6;"></div>
+          </div>
+        </div>
+
+        <div class="card section">
+          <div class="card-header">Customer Information</div>
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="info-label">Name</div>
+              <div class="info-value" id="detail-customer-name"></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Plan</div>
+              <div class="info-value" id="detail-customer-plan"></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">LTV</div>
+              <div class="info-value" id="detail-customer-ltv"></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Previous Contacts</div>
+              <div class="info-value" id="detail-customer-contacts"></div>
+            </div>
+            <div class="info-item">
+              <div class="info-label">Sentiment</div>
+              <div class="info-value" id="detail-customer-sentiment"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card section" id="detail-risk-section" style="display:none;">
+          <div class="card-header">Detected Risks</div>
+          <ul class="risk-list" id="detail-risk-list"></ul>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="detail-btn-reply">Reply</button>
+          <button class="btn btn-danger" id="detail-btn-escalate">Escalate</button>
+        </div>
+      </div>
+    </div>
+    <div id="error" style="display:none;"></div>
+  </div>
+  <script type="module" src="/views/triage-dashboard.ts"></script>
+</body>
+</html>

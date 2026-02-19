@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Customer Notification</title>
+  <link rel="stylesheet" href="/views/shared/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="loading">Loading...</div>
+    <div id="content" style="display:none;">
+      <div class="header">
+        <h1>Customer Notification</h1>
+        <span class="subtitle" id="notify-ticket-id"></span>
+      </div>
+
+      <!-- Customer info -->
+      <div class="card section">
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-label">Customer</div>
+            <div class="info-value" id="notify-customer-name"></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Plan</div>
+            <div class="info-value" id="notify-customer-plan"></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Phone</div>
+            <div class="info-value" id="notify-customer-phone"></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">WhatsApp</div>
+            <div class="info-value" id="notify-customer-whatsapp"></div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Language</div>
+            <div class="info-value" id="notify-customer-lang"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Channel selection -->
+      <div class="section">
+        <div class="section-title">Channel Selection</div>
+        <div class="btn-group" id="channel-buttons">
+          <button class="toggle-btn" id="ch-sms" data-channel="sms">
+            <span class="icon">SMS</span>
+            <span>SMS</span>
+          </button>
+          <button class="toggle-btn" id="ch-whatsapp" data-channel="whatsapp">
+            <span class="icon">WA</span>
+            <span>WhatsApp</span>
+          </button>
+          <button class="toggle-btn" id="ch-voice" data-channel="voice">
+            <span class="icon">Tel</span>
+            <span>Voice</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Message input -->
+      <div class="section">
+        <div class="section-title">Message</div>
+        <textarea class="textarea" id="notify-message" rows="4" placeholder="Enter notification message..."></textarea>
+        <div class="char-count"><span id="char-count">0</span> characters</div>
+      </div>
+
+      <!-- Back translation -->
+      <div class="section" id="back-translation-section" style="display:none;">
+        <div class="section-title">Back-translation (Japanese)</div>
+        <div class="back-translation" id="notify-back-translation"></div>
+      </div>
+
+      <!-- Send button -->
+      <div class="section">
+        <button class="btn btn-primary" id="btn-send" disabled>Send</button>
+      </div>
+
+      <!-- Send history -->
+      <hr class="separator" />
+      <div class="section">
+        <div class="section-title">Send History</div>
+        <div id="send-history">
+          <div class="empty-state">No messages sent yet</div>
+        </div>
+      </div>
+    </div>
+    <div id="error" style="display:none;"></div>
+  </div>
+  <script type="module" src="/views/customer-notify.ts"></script>
+</body>
+</html>

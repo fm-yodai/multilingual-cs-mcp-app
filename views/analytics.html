@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Analytics</title>
+  <link rel="stylesheet" href="/views/shared/styles.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="loading">Loading...</div>
+    <div id="content" style="display:none;">
+      <div class="header">
+        <h1>CS Analytics Dashboard</h1>
+      </div>
+
+      <!-- Overview stats -->
+      <div class="stats-row" id="stats-row"></div>
+
+      <!-- Charts -->
+      <div class="two-col">
+        <div class="section">
+          <div class="section-title">Language Distribution</div>
+          <div class="card">
+            <div class="bar-chart" id="chart-language"></div>
+          </div>
+        </div>
+        <div class="section">
+          <div class="section-title">Channel Distribution</div>
+          <div class="card">
+            <div class="bar-chart" id="chart-channel"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Priority Distribution</div>
+        <div class="card">
+          <div class="bar-chart" id="chart-priority"></div>
+        </div>
+      </div>
+
+      <hr class="separator" />
+
+      <div class="section">
+        <div class="section-title">Recent Escalations</div>
+        <div id="escalation-list"></div>
+      </div>
+    </div>
+    <div id="error" style="display:none;"></div>
+  </div>
+  <script type="module" src="/views/analytics.ts"></script>
+</body>
+</html>
